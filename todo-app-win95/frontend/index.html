@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tareas - Windows 95 Style</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+      
+      * {
+        box-sizing: border-box;
+      }
+
+      body, html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: 'Tahoma', 'Segoe UI', Arial, sans-serif;
+        background-color: #008080; /* Classic Win95 Teal */
+        overflow: hidden;
+        color: black;
+      }
+      
+      #root {
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Custom Windows 95 Window */
+      .win95-window {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #dfdfdf #000000 #000000 #dfdfdf;
+        width: 800px;
+        max-width: 95vw;
+        box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      }
+      
+      /* Title Bar */
+      .win95-titlebar {
+        background: #0000a8;
+        color: white;
+        padding: 3px 4px;
+        font-weight: bold;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        letter-spacing: 0.5px;
+        margin: 2px;
+      }
+      
+      .titlebar-text {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      
+      .titlebar-controls {
+        display: flex;
+        gap: 2px;
+      }
+
+      /* Buttons */
+      .win95-btn {
+        background: #c0c0c0;
+        border: 2px solid;
+        border-color: #ffffff #000000 #000000 #ffffff;
+        padding: 2px 6px;
+        color: black;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: bold;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-family: inherit;
+      }
+      
+      .win95-btn:active {
+        border-color: #000000 #ffffff #ffffff #000000;
+        padding: 3px 5px 1px 7px;
+      }
+
+      .win95-titlebar-button {
+        width: 16px;
+        height: 14px;
+        padding: 0;
+        font-size: 9px;
+      }
+      
+      /* Menu Bar */
+      .win95-menubar {
+        display: flex;
+        gap: 16px;
+        padding: 6px 8px;
+        font-size: 12px;
+        border-bottom: 2px groove #ffffff;
+      }
+      
+      .win95-menubar span {
+        cursor: pointer;
+      }
+      
+      .win95-menubar span:hover {
+        background: #0000a8;
+        color: white;
+      }
+
+      /* Content Area */
+      .win95-content {
+        padding: 10px;
+      }
+      
+      /* Table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border: 2px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+      }
+      
+      th {
+        background: #dfdfdf;
+        text-align: left;
+        padding: 6px;
+        font-size: 12px;
+        border-bottom: 2px solid #808080;
+        border-right: 1px solid #808080;
+        border-left: 1px solid white;
+        border-top: 1px solid white;
+      }
+      
+      td {
+        padding: 6px;
+        font-size: 12px;
+        border-bottom: 1px solid #dfdfdf;
+      }
+      
+      .todo-row {
+        border-left: 3px solid red; 
+      }
+      
+      .priority-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      /* Status Bar */
+      .win95-statusbar {
+        border-top: 2px solid #808080;
+        padding: 4px 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        background: #c0c0c0;
+        margin-top: 2px;
+        color: #333;
+      }
+      
+      .status-panel {
+        border: 1px solid;
+        border-color: #808080 #ffffff #ffffff #808080;
+        padding: 2px 6px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      /* Modals */
+      .modal-overlay {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

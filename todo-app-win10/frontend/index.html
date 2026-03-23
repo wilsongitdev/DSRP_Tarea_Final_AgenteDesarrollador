@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tareas - Windows 10 Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* Windows 10/11 Modern Styles */
+      :root {
+        --win10-primary: #0078d4;
+        --win10-primary-hover: #106ebe;
+        --win10-primary-pressed: #005a9e;
+        --win10-bg: #f3f3f3;
+        --win10-surface: #ffffff;
+        --win10-surface-hover: #f9f9f9;
+        --win10-border: #e0e0e0;
+        --win10-text: #323130;
+        --win10-text-secondary: #605e5c;
+        --win10-success: #107c10;
+        --win10-warning: #ff8c00;
+        --win10-error: #d13438;
+        --win10-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        --win10-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+
+      body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+      }
+
+      .win10-app {
+        background: var(--win10-bg);
+        border-radius: 8px;
+        box-shadow: var(--win10-shadow-hover);
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .win10-titlebar {
+        background: var(--win10-surface);
+        border-bottom: 1px solid var(--win10-border);
+        padding: 16px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .win10-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--win10-text);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .win10-button {
+        background: var(--win10-surface);
+        border: 1px solid var(--win10-border);
+        border-radius: 4px;
+        padding: 8px 16px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--win10-text);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .win10-button:hover {
+        background: var(--win10-surface-hover);
+        box-shadow: var(--win10-shadow);
+        transform: translateY(-1px);
+      }
+
+      .win10-button:active {
+        transform: translateY(0);
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .win10-button-primary {
+        background: var(--win10-primary);
+        color: white;
+        border-color: var(--win10-primary);
+      }
+
+      .win10-button-primary:hover {
+        background: var(--win10-primary-hover);
+        border-color: var(--win10-primary-hover);
+      }
+
+      .win10-input {
+        background: var(--win10-surface);
+        border: 2px solid var(--win10-border);
+        border-radius: 4px;
+        padding: 12px 16px;
+        font-size: 16px;
+        color: var(--win10-text);
+        transition: border-color 0.2s ease;
+        width: 100%;
+      }
+
+      .win10-input:focus {
+        outline: none;
+        border-color: var(--win10-primary);
+        box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+      }
+
+      .win10-textarea {
+        background: var(--win10-surface);
+        border: 2px solid var(--win10-border);
+        border-radius: 4px;
+        padding: 12px 16px;
+        font-size: 16px;
+        color: var(--win10-text);
+        resize: vertical;
+        min-height: 80px;
+        transition: border-color 0.2s ease;
+        width: 100%;
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      }
+
+      .win10-textarea:focus {
+        outline: none;
+        border-color: var(--win10-primary);
+        box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+      }
+
+      .win10-card {
+        background: var(--win10-surface);
+        border-radius: 6px;
+        box-shadow: var(--win10-shadow);
+        border: 1px solid var(--win10-border);
+        transition: all 0.2s ease;
+      }
+
+      .win10-card:hover {
+        box-shadow: var(--win10-shadow-hover);
+        transform: translateY(-2px);
+      }
+
+      .win10-checkbox {
+        width: 20px;
+        height: 20px;
+        border: 2px solid var(--win10-border);
+        border-radius: 3px;
+        background: var(--win10-surface);
+        cursor: pointer;
+        position: relative;
+        transition: all 0.2s ease;
+      }
+
+      .win10-checkbox:checked {
+        background: var(--win10-primary);
+        border-color: var(--win10-primary);
+      }
+
+      .win10-checkbox:checked::after {
+        content: '✓';
+        position: absolute;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .win10-select {
+        background: var(--win10-surface);
+        border: 2px solid var(--win10-border);
+        border-radius: 4px;
+        padding: 12px 16px;
+        font-size: 16px;
+        color: var(--win10-text);
+        cursor: pointer;
+        width: 100%;
+      }
+
+      .win10-select:focus {
+        outline: none;
+        border-color: var(--win10-primary);
+        box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+      }
+
+      .win10-modal-overlay {
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(4px);
+      }
+
+      .win10-modal {
+        background: var(--win10-surface);
+        border-radius: 8px;
+        box-shadow: var(--win10-shadow-hover);
+        border: 1px solid var(--win10-border);
+        overflow: hidden;
+        animation: modalSlideIn 0.2s ease-out;
+      }
+
+      @keyframes modalSlideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.95) translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+
+      .priority-high {
+        border-left: 4px solid var(--win10-error);
+        background: rgba(209, 52, 56, 0.05);
+      }
+
+      .priority-normal {
+        border-left: 4px solid var(--win10-warning);
+        background: rgba(255, 140, 0, 0.05);
+      }
+
+      .priority-low {
+        border-left: 4px solid var(--win10-success);
+        background: rgba(16, 124, 16, 0.05);
+      }
+
+      .completed-task {
+        opacity: 0.6;
+        text-decoration: line-through;
+      }
+
+      .win10-status-bar {
+        background: var(--win10-surface);
+        border-top: 1px solid var(--win10-border);
+        padding: 12px 24px;
+        font-size: 14px;
+        color: var(--win10-text-secondary);
+      }
+
+      .win10-icon {
+        width: 20px;
+        height: 20px;
+      }
+
+      .win10-menu {
+        background: var(--win10-surface);
+        border: 1px solid var(--win10-border);
+        border-radius: 6px;
+        box-shadow: var(--win10-shadow-hover);
+        padding: 8px;
+      }
+
+      .win10-menu-item {
+        padding: 12px 16px;
+        font-size: 14px;
+        color: var(--win10-text);
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.1s ease;
+      }
+
+      .win10-menu-item:hover {
+        background: var(--win10-surface-hover);
+      }
+
+      .win10-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--win10-text);
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .fade-in {
+        animation: fadeIn 0.3s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Scrollbar personalizado estilo Windows 10 */
+      ::-webkit-scrollbar {
+        width: 12px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--win10-bg);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 6px;
+        border: 2px solid var(--win10-bg);
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: #a8a8a8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
